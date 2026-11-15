@@ -1,6 +1,3 @@
-# my-portfolio
-Engineering portfolio website
-
 # Anshul Dasyam | Engineering Portfolio
 
 A personal portfolio documenting my engineering projects 

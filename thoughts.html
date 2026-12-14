@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thoughts · Anshul Dasyam</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<!-- PASSWORD GATE -->
+<div class="gate" id="gate"><div class="win sm">
+  <div class="wh"><i></i><i></i><i></i><span>restricted — tty1</span></div>
+  <div class="wb"><div class="mu">what's the code?</div><div id="gout"></div>
+    <div class="pl" data-mask="1"><span>&gt;</span><span class="ty"></span><span class="cur"></span><input id="pw" type="password" autocomplete="off" autofocus></div>
+  </div></div></div>
+
+<!-- SECRET CONTENT: add one <article class="note"> per entry -->
+<main id="vault">
+  <div class="vh"><span class="lbl">// UNLOCKED · THOUGHTS</span></div>
+  <div class="notes-g">
+    <article class="note"><span class="lbl">2026.12.14</span><h3>First secret note</h3>
+      <p>Well, well, well... who do we have here?</p>
+      <div class="media"><span class="lbl">PHOTO</span></div></article>
+  </div>
+</main>
+
+<script src="main.js"></script>
+<script>
+  /* Client-side only, NOT real security. Case sensitive. */
+  const CODE = "CHS";
+  const unlock = () => { sessionStorage.setItem("ok", "1"); $("#gate").style.display = "none"; $("#vault").classList.add("on"); };
+  if (sessionStorage.getItem("ok")) unlock();
+  $("#pw").addEventListener("keydown", e => {
+    if (e.key !== "Enter") return;
+    if (e.target.value === CODE) { $("#gout").innerHTML = "<div class='ok'>access granted.</div>"; setTimeout(unlock, 600); }
+    else { $("#gout").innerHTML = "<div class='er'>access denied.</div>"; e.target.value = ""; $(".ty").textContent = ""; }
+  });
+</script></body></html>
